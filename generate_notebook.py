@@ -36,6 +36,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+df = pd.read_csv('heart.csv')
+
 # 載入機器學習相關套件
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -392,7 +394,7 @@ learning_rates = [0.01, 0.05, 0.1, 0.2, 0.3]
 gb_scores = []
 
 for lr in learning_rates:
-    gb = GradientBoostingClassifier(learning_rate=lr, n_estimators=100, max_depth=3, random_state=42)
+    gb = GradientBoostingClassifier(learning_rate=lr, n_estimators=50, max_depth=4, random_state=42)
     gb.fit(X_train_scaled, y_train)
     gb_scores.append(accuracy_score(y_test, gb.predict(X_test_scaled)))
 
@@ -412,7 +414,7 @@ plt.show()"""))
 cells.append(create_markdown_cell("""**【步驟二：套用分析結果並驗證】**"""))
 
 cells.append(create_code_cell("""# 參數優化：套用尋獲的最佳學習率
-gb_opt = GradientBoostingClassifier(learning_rate=best_lr, n_estimators=100, max_depth=3, random_state=42)
+gb_opt = GradientBoostingClassifier(learning_rate=best_lr, n_estimators=50, max_depth=4, random_state=42)
 gb_opt.fit(X_train_scaled, y_train)
 results_optimized["Gradient Boosting"] = accuracy_score(y_test, gb_opt.predict(X_test_scaled))
 print(f"【優化成果】: {results_initial['Gradient Boosting']*100:.1f}% -> {results_optimized['Gradient Boosting']*100:.1f}%")"""))

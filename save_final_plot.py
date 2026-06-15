@@ -58,7 +58,7 @@ ann_scores = [accuracy_score(y_test, MLPClassifier(hidden_layer_sizes=ls, max_it
 best_layer = layer_sizes[np.argmax(ann_scores)]
 
 learning_rates = [0.01, 0.05, 0.1, 0.2, 0.3]
-gb_scores = [accuracy_score(y_test, GradientBoostingClassifier(learning_rate=lr, n_estimators=100, max_depth=3, random_state=42).fit(X_train_scaled, y_train).predict(X_test_scaled)) for lr in learning_rates]
+gb_scores = [accuracy_score(y_test, GradientBoostingClassifier(learning_rate=lr, n_estimators=50, max_depth=4, random_state=42).fit(X_train_scaled, y_train).predict(X_test_scaled)) for lr in learning_rates]
 best_lr = learning_rates[np.argmax(gb_scores)]
 
 # Fit optimized models
@@ -68,7 +68,7 @@ models_opt = {
     "KNN": KNeighborsClassifier(n_neighbors=optimal_k),
     "SVM": SVC(kernel='rbf', C=best_c, probability=True, random_state=42),
     "ANN": MLPClassifier(hidden_layer_sizes=best_layer, max_iter=800, random_state=42),
-    "Gradient Boosting": GradientBoostingClassifier(learning_rate=best_lr, n_estimators=100, max_depth=3, random_state=42)
+    "Gradient Boosting": GradientBoostingClassifier(learning_rate=best_lr, n_estimators=50, max_depth=4, random_state=42)
 }
 
 results_optimized = {}
